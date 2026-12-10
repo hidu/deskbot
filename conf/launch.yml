@@ -1,0 +1,15 @@
+Home: "D:/temp"
+Items:
+  - Name: HTTP-Server
+    # Home: 
+    Start: "python -m http.server 9010"
+    # Stop: 
+    AutoStart: true  # 启动进程时是否自动启动该子组
+    Web: "http://127.0.0.1:9010"
+    # Cleanup:
+    #   - "log/default"
+    #   - "log/client"
+    #   - "log/access"
+  - Name: item2
+  - Name: item3
+  - Name: item4

@@ -21,6 +21,11 @@ profile.cov
 
 # Dependency directories (remove the comment below to include it)
 # vendor/
+/log/
+/build/
+/.mygo/
+mygo_windows_*.syso
+
 
 # Go workspace file
 go.work
@@ -28,6 +33,7 @@ go.work.sum
 
 # env file
 .env
+shots/
 
 # Editor/IDE
 # .idea/
