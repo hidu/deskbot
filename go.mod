@@ -10,7 +10,7 @@ require (
 	github.com/go-vgo/robotgo v1.3.9
 	github.com/hkloudou/cv2 v0.50000.0
 	github.com/vcaesar/screenshot v0.40.1
-	github.com/xanygo/anygo v0.0.0-20261209101806-339d911519ac
+	github.com/xanygo/anygo v0.0.0-20261211025424-2bc603d9fa6a
 	go.yaml.in/yaml/v4 v4.0.0
 )
 

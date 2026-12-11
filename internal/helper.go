@@ -3,11 +3,15 @@ package internal
 import (
 	"context"
 	"errors"
+	"fmt"
 	"os/exec"
 	"path/filepath"
 	"runtime"
 	"slices"
 	"strings"
+	"time"
+
+	"github.com/xanygo/anygo/xsys/xprocess"
 )
 
 func openDir(dir string) error {
@@ -88,4 +92,33 @@ func parseCommand(ctx context.Context, command string) (*exec.Cmd, error) {
 		setupCmd(c)
 		return c, nil
 	}
+}
+
+func durationString(d time.Duration) string {
+	minute := time.Duration(d.Minutes())
+	seconds := (d - minute*time.Minute) / time.Second
+	var s strings.Builder
+	if isChinese() {
+		if minute > 0 {
+			fmt.Fprintf(&s, " %d 分钟", minute)
+		}
+		if seconds > 0 {
+			fmt.Fprintf(&s, " %d 秒", seconds)
+		}
+		return s.String()
+	}
+	if minute > 0 {
+		fmt.Fprintf(&s, " %d Minutes", minute)
+	}
+	if seconds > 0 {
+		fmt.Fprintf(&s, " %d Seconds", seconds)
+	}
+	return s.String()
+}
+
+func setupCmd(cmd *exec.Cmd) {
+	opt := xprocess.Option{
+		HideWindow: true,
+	}
+	xprocess.Configure(cmd, opt)
 }

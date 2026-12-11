@@ -1,7 +1,6 @@
 package internal
 
 import (
-	"log"
 	"strings"
 
 	"github.com/egoist/mygo"
@@ -16,8 +15,17 @@ func init() {
 	xcfg.MustWithDecoder(".yaml", xenc.UnmarshalFunc(yaml.Unmarshal))
 }
 
+type Tab interface {
+	Key() string
+	Init()
+	MenuItem(c *ui.Context) ui.Element
+	View(c *ui.Context)
+}
+
 type app struct {
-	panel string
+	panel   string
+	tabKeys []string
+	tabs    map[string]Tab
 }
 
 func (a *app) view(c *ui.Context) {
@@ -34,41 +42,35 @@ func (a *app) view(c *ui.Context) {
 }
 
 func (a *app) left(c *ui.Context) {
-	ui.Button(c, text("配置", "config")).OnClick(func() {
-		a.panel = "config"
-	})
-	ui.Button(c, text("日志", "Logger")).OnClick(func() {
-		a.panel = "logger"
-	})
-}
-
-func (a *app) right(c *ui.Context) {
-	switch a.panel {
-	case "config", "":
-		a.rightConfig(c)
-	case "logger":
-		a.rightLogPanel(c)
+	for _, key := range a.tabKeys {
+		a.tabs[key].MenuItem(c).OnClick(func() {
+			a.panel = key
+		})
 	}
 }
 
-func (a *app) rightConfig(c *ui.Context) {
-	ui.Text(c, text("配置", "config")).TextAlign(ui.Center).FontSize(18)
-
-	ac := mygo.App.OpenAtLogin()
-	label1 := text("开机时自动启动", "Launch at startup")
-	ui.Checkbox(c, &ac, label1).OnChange(func() {
-		err := mygo.App.SetOpenAtLogin(ac)
-		log.Println("ac=", ac, "err=", err)
-	})
+func (a *app) right(c *ui.Context) {
+	a.tabs[a.panel].View(c)
 }
-func (a *app) rightLogPanel(c *ui.Context) {
-	ui.Text(c, text("日志", "Logger")).TextAlign(ui.Center).FontSize(18)
-	str := memoryLogWriter.String()
-	ui.TextArea(c, &str).FillHeight()
+
+func (a *app) registerTab(tab Tab) {
+	if a.panel == "" {
+		a.panel = tab.Key()
+	}
+	a.tabKeys = append(a.tabKeys, tab.Key())
+	if a.tabs == nil {
+		a.tabs = make(map[string]Tab)
+	}
+	a.tabs[tab.Key()] = tab
+	tab.Init()
 }
 
 func newAppWin() *mygo.Window {
 	a := &app{}
+	a.registerTab(newConfigTab())
+	a.registerTab(&shutdownTab{})
+	a.registerTab(&loggerTab{})
+
 	win := mygo.NewWindow(mygo.WindowOptions{
 		Title:     "Deskbot",
 		Width:     800,

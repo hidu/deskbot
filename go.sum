@@ -97,8 +97,8 @@ github.com/vcaesar/screenshot v0.40.1 h1:UHMVDQipleZdTG6vIIZCnW2w0y3NEGvlbPUBMZX
 github.com/vcaesar/screenshot v0.40.1/go.mod h1:KG8FJxBtjgV70MAcYcXZIIlOD7hVabb/BPkWAy0xqFo=
 github.com/vcaesar/tt v0.40.0 h1:vWUNRJn13ozP3xXlAXV5q9WivaDSHRS2jQ2J2ayCvQs=
 github.com/vcaesar/tt v0.40.0/go.mod h1:cH2+AwGAJm19Wa6xvEa+0r+sXDJBT0QgNQey6mwqLeU=
-github.com/xanygo/anygo v0.0.0-20261209101806-339d911519ac h1:3rx21NViDGoieGjtOB0GGU4wguMVBktzUIJojJTHJNA=
-github.com/xanygo/anygo v0.0.0-20261209101806-339d911519ac/go.mod h1:vHfqbc6eJ/PRNZ5wnUyGfMMUCRg4v7CGX1XiA6TL/6s=
+github.com/xanygo/anygo v0.0.0-20261211025424-2bc603d9fa6a h1:eLAFg09k9qngRO4xXp5GZmOZfUQM59rB37Qzg51B0FU=
+github.com/xanygo/anygo v0.0.0-20261211025424-2bc603d9fa6a/go.mod h1:vHfqbc6eJ/PRNZ5wnUyGfMMUCRg4v7CGX1XiA6TL/6s=
 github.com/yusufpapurcu/wmi v1.2.4 h1:zFUKzehAFReQwLys1b/iSMl+JQGSCSjtVqQn9bBrPo0=
 github.com/yusufpapurcu/wmi v1.2.4/go.mod h1:SBZ9tNy3G9/m5Oi98Zks0QjeHVDvuK0qfxQmPyzfmi0=
 go.digitalxero.dev/rpm v0.3.4 h1:iq+rx7zB6wQeNhLQ1mcvW92v9ZqNaxCvuu0+nPVit4w=
