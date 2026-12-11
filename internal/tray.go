@@ -14,12 +14,16 @@ var trayMenu *mygo.Menu
 
 func createTray(icon []byte) *mygo.Tray {
 	var items []*mygo.MenuItem
-	items = append(items, &mygo.MenuItem{
-		Label: text("主界面", "Main View"),
-		Click: func(item *mygo.MenuItem, _ *mygo.Window) {
-			win.Show()
+	items = append(items,
+		&mygo.MenuItem{
+			Label: text("主界面", "Main View"),
+			Click: func(item *mygo.MenuItem, _ *mygo.Window) {
+				win.Show()
+			},
 		},
-	})
+		shutdownTabInstance.trayMemu(),
+	)
+
 	if runner := launchConfig.view(); runner != nil {
 		items = append(items, runner)
 	}

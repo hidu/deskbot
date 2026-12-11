@@ -97,23 +97,16 @@ func parseCommand(ctx context.Context, command string) (*exec.Cmd, error) {
 func durationString(d time.Duration) string {
 	minute := time.Duration(d.Minutes())
 	seconds := (d - minute*time.Minute) / time.Second
-	var s strings.Builder
 	if isChinese() {
 		if minute > 0 {
-			fmt.Fprintf(&s, " %d 分钟", minute)
+			return fmt.Sprintf("%d 分 %d 秒", minute, seconds)
 		}
-		if seconds > 0 {
-			fmt.Fprintf(&s, " %d 秒", seconds)
-		}
-		return s.String()
+		return fmt.Sprintf("%d 秒", seconds)
 	}
 	if minute > 0 {
-		fmt.Fprintf(&s, " %d Minutes", minute)
+		return fmt.Sprintf("%d M %d S", minute, seconds)
 	}
-	if seconds > 0 {
-		fmt.Fprintf(&s, " %d Seconds", seconds)
-	}
-	return s.String()
+	return fmt.Sprintf("%d S", seconds)
 }
 
 func setupCmd(cmd *exec.Cmd) {

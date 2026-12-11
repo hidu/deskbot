@@ -21,18 +21,19 @@ func (kb Keyboard) TypeDelay(text string, delay int) error {
 	return err
 }
 
-func (kb Keyboard) Tap(key string, args ...interface{}) error {
+func (kb Keyboard) Tap(key string, args ...any) error {
 	err := robotgo.KeyTap(key, args...)
 	log.Printf("Keyboard.Tap %q %v", key, args)
 	return err
 }
-func (kb Keyboard) Up(key string, args ...interface{}) error {
+
+func (kb Keyboard) Up(key string, args ...any) error {
 	err := robotgo.KeyUp(key, args...)
 	log.Printf("Keyboard.Up %q %v", key, args)
 	return err
 }
 
-func (kb Keyboard) Down(key string, args ...interface{}) error {
+func (kb Keyboard) Down(key string, args ...any) error {
 	err := robotgo.KeyDown(key, args...)
 	log.Printf("Keyboard.Down %q %v", key, args)
 	return err

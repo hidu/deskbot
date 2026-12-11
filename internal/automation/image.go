@@ -3,7 +3,7 @@ package automation
 import (
 	"bytes"
 	"context"
-	"fmt"
+	"errors"
 	"image"
 	"image/png"
 	"os"
@@ -61,7 +61,7 @@ func (img *Image) SaveAuto() error {
 	return img.Save(name)
 }
 
-var errNoImage = fmt.Errorf("no image, ImageToMat failed")
+var errNoImage = errors.New("no image, ImageToMat failed")
 
 func (img *Image) toMat() *Mat {
 	img.matMux.Lock()

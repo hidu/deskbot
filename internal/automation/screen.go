@@ -159,7 +159,6 @@ func (s *Screen) ExistsScoreWait(minScore float32, timeout int, filenames ...str
 	ctx, cancel := context.WithTimeout(context.Background(), time.Duration(timeout)*time.Millisecond)
 	defer cancel()
 	for {
-
 		if s.existsContext(ctx, minScore, filenames...) {
 			return true
 		}

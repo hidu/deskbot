@@ -41,6 +41,12 @@ func (a *app) view(c *ui.Context) {
 	})
 }
 
+func (a *app) switchTab(key string) {
+	mygo.RunOnMain(func() {
+		a.panel = key
+	})
+}
+
 func (a *app) left(c *ui.Context) {
 	for _, key := range a.tabKeys {
 		a.tabs[key].MenuItem(c).OnClick(func() {
@@ -65,10 +71,12 @@ func (a *app) registerTab(tab Tab) {
 	tab.Init()
 }
 
+var appInstance = &app{}
+
 func newAppWin() *mygo.Window {
-	a := &app{}
+	a := appInstance
 	a.registerTab(newConfigTab())
-	a.registerTab(&shutdownTab{})
+	a.registerTab(shutdownTabInstance)
 	a.registerTab(&loggerTab{})
 
 	win := mygo.NewWindow(mygo.WindowOptions{

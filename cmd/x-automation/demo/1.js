@@ -24,3 +24,5 @@ if(f2){
 }else{
     log("f2 not found")
 }
+
+err=bot.Exec("ping","www.163.com")

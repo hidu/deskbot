@@ -34,6 +34,9 @@ var assetBrowser []byte
 //go:embed asset/folder.svg
 var assetFolder []byte
 
+//go:embed asset/power.svg
+var assetPower []byte
+
 var (
 	greenIcon  = svgIcon(assetPointGreen)
 	redIcon    = svgIcon(assetPointRed)
@@ -45,6 +48,8 @@ var (
 	reStartIcon = svgIcon(assetRestart)
 	browserIcon = svgIcon(assetBrowser)
 	folderIcon  = svgIcon(assetFolder)
+
+	powerIcon = svgIcon(assetPower)
 )
 
 func svgIcon(data []byte) *mygo.MenuIcon {

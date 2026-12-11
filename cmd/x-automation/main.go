@@ -1,6 +1,7 @@
 package main
 
 import (
+	"context"
 	"flag"
 	"log"
 
@@ -13,7 +14,7 @@ func main() {
 	if input == "" {
 		log.Fatalln("need js file input")
 	}
-	err := automation.RunJSFile(input)
+	err := automation.RunJSFile(context.Background(), input)
 	if err != nil {
 		log.Fatalln("err=", err)
 	}

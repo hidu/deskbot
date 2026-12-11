@@ -75,6 +75,7 @@ func (b Rectangle) Center() Point {
 func (b Rectangle) Width() int {
 	return b.Max.X - b.Min.X
 }
+
 func (b Rectangle) Height() int {
 	return b.Max.Y - b.Min.Y
 }
