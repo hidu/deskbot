@@ -11,16 +11,20 @@ import (
 	"github.com/xanygo/anygo/xattr"
 	"github.com/xanygo/anygo/xlog"
 	"github.com/xanygo/anygo/xslice"
+	"github.com/xanygo/deskbot/internal/helper"
+	"github.com/xanygo/deskbot/internal/lanuch"
 )
 
 var win *mygo.Window
 
 func Start(ctx context.Context, icon []byte) error {
-	mygo.App.SetLanguages("zh-Hans", "en")
-	loadRunnerConfig()
-	launcherInstance.ctx = ctx
+	ctx, cancel := context.WithCancel(ctx)
+	defer cancel()
 
-	go launcherInstance.run()
+	mygo.App.SetLanguages("zh-Hans", "en")
+	lanuch.LoadConfig()
+
+	go lanuch.Run(ctx)
 
 	var quitting bool
 	mygo.App.OnBeforeQuit(func(e *mygo.QuitEvent) {
@@ -44,7 +48,8 @@ func Start(ctx context.Context, icon []byte) error {
 			win.Hide()
 		})
 	})
-	defer launcherInstance.stopAll()
+	defer lanuch.Stop()
+
 	return mygo.App.Run()
 }
 
@@ -71,4 +76,8 @@ func Setup(ctx context.Context) {
 			xlog.Info(ctx, "os.Chdir", xlog.Err("error", err))
 		}
 	}
+}
+
+func text(zh, en string) string {
+	return helper.Text(zh, en)
 }

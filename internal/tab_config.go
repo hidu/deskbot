@@ -13,7 +13,7 @@ var _ Tab = (*configTab)(nil)
 
 func newConfigTab() *configTab {
 	return &configTab{
-		hotKey: "Shift+Alt+C",
+		hotKey: "Shift+Alt+D",
 	}
 }
 

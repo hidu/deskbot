@@ -10,6 +10,6 @@ Items:
     #   - "log/default"
     #   - "log/client"
     #   - "log/access"
-  - Name: item2
-  - Name: item3
-  - Name: item4
+  # - Name: item2
+  # - Name: item3
+  # - Name: item4

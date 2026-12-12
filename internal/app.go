@@ -1,8 +1,6 @@
 package internal
 
 import (
-	"strings"
-
 	"github.com/egoist/mygo"
 	"github.com/egoist/mygo/ui"
 	"github.com/xanygo/anygo/xcfg"
@@ -30,7 +28,7 @@ type app struct {
 
 func (a *app) view(c *ui.Context) {
 	ui.Row(c).Fill().AlignItems(ui.Stretch).Padding(5).Gap(12).Children(func() {
-		ui.Column(c).Grow(2).Background(ui.Hex("#f1f3f9")).Radius(11).
+		ui.Column(c).Grow(2).Radius(11).
 			Border(1, ui.RGBA(0, 0, 0, .04)).Padding(6).Gap(5).Children(func() {
 			a.left(c)
 		})
@@ -92,15 +90,4 @@ func newAppWin() *mygo.Window {
 		Content: ui.View(a.view),
 	})
 	return win
-}
-
-func isChinese() bool {
-	return strings.HasPrefix(mygo.App.Locale(), "zh-")
-}
-
-func text(zh, en string) string {
-	if isChinese() {
-		return zh
-	}
-	return en
 }

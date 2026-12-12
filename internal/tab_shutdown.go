@@ -10,6 +10,8 @@ import (
 	"github.com/xanygo/anygo/safely"
 	"github.com/xanygo/anygo/xlog"
 	"github.com/xanygo/anygo/xsys/xpower"
+	"github.com/xanygo/deskbot/internal/asset"
+	"github.com/xanygo/deskbot/internal/helper"
 )
 
 var shutdownTabInstance = &shutdownTab{}
@@ -43,7 +45,7 @@ func (s *shutdownTab) trayMemu() *mygo.MenuItem {
 	return &mygo.MenuItem{
 		ID:     s.Key(),
 		Label:  text("定时关机", "Scheduled"),
-		Icon:   powerIcon,
+		Icon:   asset.PowerIcon,
 		Hidden: true,
 		Click: func(item *mygo.MenuItem, _ *mygo.Window) {
 			s.showMain()
@@ -95,7 +97,7 @@ func (s *shutdownTab) View(c *ui.Context) {
 				ui.Text(c, text("倒计时", "Countdown")).Bold()
 			})
 			ui.Row(c).Grow(8).Children(func() {
-				ui.Text(c, durationString(dur)).TextColor(ui.Hex("#f07b72")).MarginRight(30)
+				ui.Text(c, helper.DurationString(dur)).TextColor(ui.Hex("#f07b72")).MarginRight(30)
 
 				if s.timer != nil {
 					ui.Text(c, text("已启动", "Startted")).Bold().TextColor(ui.Hex("#538c5c"))
@@ -216,7 +218,7 @@ func (s *shutdownTab) updateTrayMenu() {
 		} else {
 			dur := time.Until(s.shutdownTime)
 			m.Hidden = false
-			txt := durationString(dur)
+			txt := helper.DurationString(dur)
 			m.SetLabel(text("关机:"+txt, "Shutdown: "+txt))
 			m.SetBadge(s.shutdownTime.Format("15:04:05"))
 		}
@@ -233,24 +235,25 @@ func (s *shutdownTab) togWidgetWin(show bool) {
 }
 
 func (s *shutdownTab) newWidgetWin() *mygo.Window {
+	display := mygo.Screen.PrimaryDisplay()
+	area := display.WorkArea
 	win := mygo.NewWindow(mygo.WindowOptions{
-		Title:  "定时关机",
-		Width:  220,
-		Height: 110,
-		// Opens where the user left it last time.
+		Title:           "定时关机",
+		Width:           140,
+		Height:          100,
+		X:               area.Width - 220,
+		Y:               40,
 		StateKey:        "shutdown-widget",
 		SkipTaskbar:     true,
 		AlwaysOnTop:     true,
 		Transparent:     true,
-		Opacity:         0.8,
+		Opacity:         0.95,
 		DisableMaximize: true,
 		DisableShadow:   true,
 		DisableResize:   true,
 		DisableMinimize: true,
 		DisableClose:    true,
-
-		// The window shows the interface MyGo draws, not a web page.
-		Content: ui.View(s.widgetView),
+		Content:         ui.View(s.widgetView),
 	})
 	return win
 }
@@ -258,9 +261,9 @@ func (s *shutdownTab) newWidgetWin() *mygo.Window {
 func (s *shutdownTab) widgetView(c *ui.Context) {
 	c.After(time.Second)
 	ui.Column(c).AlignItems(ui.Center).Padding(10).Children(func() {
-		ui.Text(c, s.shutdownTime.Format("01-02 15:04:05")).FontSize(16).TextColor(ui.Hex("#f07b72"))
+		ui.Text(c, s.shutdownTime.Format("15:04:05")).FontSize(16).TextColor(ui.Hex("#f07b72"))
 		dur := time.Until(s.shutdownTime)
-		ui.Text(c, durationString(dur)).FontSize(24)
+		ui.Text(c, helper.DurationString(dur)).FontSize(20)
 	}).OnClick(func() {
 		s.showMain()
 	})
@@ -270,7 +273,7 @@ func (s *shutdownTab) showNotify() {
 	dur := time.Until(s.shutdownTime)
 	n := mygo.NewNotification(mygo.NotificationOptions{
 		Title: text("定时关机提醒", "Shutdown"),
-		Body:  text("倒计时", "Countdown") + ":" + durationString(dur),
+		Body:  text("倒计时", "Countdown") + ":" + helper.DurationString(dur),
 	})
 	n.OnClick(func() {
 		s.showMain()

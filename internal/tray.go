@@ -5,10 +5,9 @@ import (
 	"log"
 
 	"github.com/egoist/mygo"
+	"github.com/xanygo/deskbot/internal/asset"
+	"github.com/xanygo/deskbot/internal/lanuch"
 )
-
-//go:embed asset/x.svg
-var xSvg []byte
 
 var trayMenu *mygo.Menu
 
@@ -24,17 +23,19 @@ func createTray(icon []byte) *mygo.Tray {
 		shutdownTabInstance.trayMemu(),
 	)
 
-	if runner := launchConfig.view(); runner != nil {
-		items = append(items, runner)
+	if item := lanuch.MainMenu(); item != nil {
+		items = append(items, item)
 	}
 
 	items = append(items, &mygo.MenuItem{
 		Label: text("退出", "Exit"),
 		Role:  mygo.RoleQuit,
-		Icon:  svgIcon(xSvg),
+		Icon:  asset.QuitIcon,
 	})
 
 	trayMenu = mygo.NewMenu(items)
+	lanuch.SetTrayMenu(trayMenu)
+
 	tray, err := mygo.NewTray(mygo.TrayOptions{
 		Icon:           icon,
 		IconIsTemplate: false, // macOS tints it to match the menu bar
